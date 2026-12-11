@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <title>SL STRIKEZONE MOBILE · Version 1.0</title>
+</head>
+<body>
+  <div id="app">
+    <div id="menu" class="screen">
+      <header class="topbar"><div class="brand"><span class="brand-mark">SL</span><div><b>STRIKEZONE</b><small>MOBILE TACTICAL ARENA</small></div></div><div class="profile"><span>★</span> <b id="credits">2 450</b></div></header>
+      <section class="hero"><div class="eyebrow">SEASON 01 · MOBILE EDITION</div><h1>ВЫБИРАЙ.<br><em>СРАЖАЙСЯ.</em><br>ПОБЕЖДАЙ.</h1><p>Тактический шутер от первого лица</p><button id="playBtn" class="primary">ИГРАТЬ <span>➜</span></button></section>
+      <nav class="tabs">
+        <button class="tab active" data-tab="play">ИГРА</button><button class="tab" data-tab="inventory">АРСЕНАЛ</button><button class="tab" data-tab="cases">КЕЙСЫ</button>
+      </nav>
+      <section id="playPanel" class="panel">
+        <div class="section-title">ВЫБЕРИ РЕЖИМ</div>
+        <div class="mode-grid">
+          <button class="mode selected" data-mode="bomb"><span class="mode-icon">◈</span><b>ЗАКЛАДКА БОМБЫ</b><small>Атака / защита · 5 на 5</small></button>
+          <button class="mode" data-mode="tdm"><span class="mode-icon">✦</span><b>КОМАНДНЫЙ БОЙ</b><small>До 30 устранений</small></button>
+        </div>
+        <div class="section-title">ВЫБЕРИ КАРТУ</div>
+        <div class="map-grid" id="mapGrid"></div>
+        <div class="bottom-row"><span>БОТЫ: <b>5 VS 5</b></span><span>СЛОЖНОСТЬ: <b>НОРМАЛЬНАЯ</b></span></div>
+        <button id="startBtn" class="primary wide">НАЧАТЬ МАТЧ <span>➜</span></button>
+      </section>
+      <section id="inventoryPanel" class="panel hidden"><div class="section-title">ТВОЙ АРСЕНАЛ</div><div id="inventoryList" class="inventory-list"></div></section>
+      <section id="casesPanel" class="panel hidden"><div class="section-title">КЕЙСЫ</div><div class="case-card"><div class="case-art">⬡</div><div><b>NEON DROP</b><small>Случайный облик оружия</small><strong>500 ★</strong></div><button id="openCase" class="secondary">ОТКРЫТЬ</button></div><p class="hint">В альфа-версии кейсы используют игровые кредиты. Покупки за реальные деньги не используются.</p><div id="caseResult"></div></section>
+      <footer>SL STRIKEZONE <span>VERSION 1.0</span></footer>
+    </div>
+    <div id="game" class="hidden">
+      <div id="hud"><div class="hud-top"><div class="team-box blue">СПЕЦНАЗ <b id="blueScore">0</b></div><div class="round-info" id="roundInfo">РАУНД 1 · 02:00</div><div class="team-box orange">ТЕРРОРИСТЫ <b id="redScore">0</b></div></div><div class="crosshair" id="crosshair">＋</div><canvas id="radar" width="150" height="150" aria-label="Мини-карта"></canvas><div class="hud-bottom"><div class="health">♥ <b id="hp">100</b></div><div class="ammo"><b id="ammo">30</b> / <span id="reserve">90</span></div><div class="weapon-name" id="weaponName">STRIKER</div></div><div id="objective" class="objective">ЗАЩИТИ ТОЧКИ A И B</div></div>
+      <div id="controls"><div id="stickArea"><div id="stick"></div></div><div class="right-controls"><button id="reloadBtn">↻<small>ПЕРЕЗАРЯДКА</small></button><button id="switchBtn">⇄<small>СМЕНИТЬ</small></button><button id="interactBtn" class="interact">E<small>ДЕЙСТВИЕ</small></button><button id="fireBtn" class="fire">●<small>ОГОНЬ</small></button></div></div>
+      <button id="pauseBtn">Ⅱ</button>
+      <div id="pauseOverlay" class="overlay hidden"><div class="dialog"><h2>ПАУЗА</h2><button id="resumeBtn" class="primary wide">ПРОДОЛЖИТЬ</button><button id="exitBtn" class="secondary wide">В МЕНЮ</button></div></div>
+      <div id="resultOverlay" class="overlay hidden"><div class="dialog"><h2 id="resultTitle">МАТЧ ОКОНЧЕН</h2><p id="resultText"></p><button id="againBtn" class="primary wide">ЕЩЁ РАЗ</button><button id="menuBtn" class="secondary wide">В МЕНЮ</button></div></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
